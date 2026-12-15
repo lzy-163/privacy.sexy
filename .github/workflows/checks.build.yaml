@@ -17,7 +17,7 @@ jobs:
           test,         # Used by Vitest
         ]
       fail-fast: false # Allows to see results from other combinations
-    runs-on: ${{ matrix.os }}-latest
+    runs-on: ${{ matrix.os == 'macos' && 'macos-15-intel' || format('{0}-latest', matrix.os) }}
     steps:
       -
         name: Checkout
@@ -45,7 +45,7 @@ jobs:
           production,   # Used by `build` and `preview` commands
         ]
       fail-fast: false # Allows to see results from other combinations
-    runs-on: ${{ matrix.os }}-latest
+    runs-on: ${{ matrix.os == 'macos' && 'macos-15-intel' || format('{0}-latest', matrix.os) }}
     steps:
       -
         name: Checkout
@@ -74,7 +74,7 @@ jobs:
       matrix:
         os: [ macos, ubuntu ] # Windows runners do not support Linux containers
       fail-fast: false # Allows to see results from other combinations
-    runs-on: ${{ matrix.os }}-latest
+    runs-on: ${{ matrix.os == 'macos' && 'macos-15-intel' || format('{0}-latest', matrix.os) }}
     steps:
       -
         name: Checkout
